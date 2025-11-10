@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CKD Prediction Results</title>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --danger-color: #ef233c;
+            --success-color: #2a9d8f;
+            --warning-color: #f77f00;
+            --text-dark: #2b2d42;
+            --text-light: #ffffff;
+            --bg-light: #f8f9fa;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Modern Card Styling */
+        .result-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+                padding: 1.5rem;
+                max-width: 500px;
+            width: 85%;
+            margin: 2rem auto;
+            overflow: hidden;
+        }
+
+        /* Result Header Styling */
+        .result-header {
+            text-align: center;
+                margin-bottom: 1.5rem;
+                padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .result-icon {
+                font-size: 2.5rem;
+                margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .result-title {
+                font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+                margin-bottom: 0.8rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .result-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Main Result Display */
+        .result-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 1rem 1.8rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+            transform: translateY(-3px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%) skewX(-15deg);
+            transition: transform 0.5s;
+        }
+
+        .result-text:hover::before {
+            transform: translateX(100%) skewX(-15deg);
+        }
+        
+        .positive-result .result-text {
+            background-color: #dc3545;
+            color: white;
+            border: 3px solid #721c24;
+            box-shadow: 0 0 15px rgba(220, 53, 69, 0.5);
+        }
+        
+        .negative-result .result-text {
+            background-color: #28a745;
+            color: white;
+            border: 3px solid #155724;
+            box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+        }
+        
+        .high-risk {
+            background-color: #dc3545 !important;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .low-risk {
+            background-color: #28a745 !important;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .navbar a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .result-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .result-icon {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+        }
+        
+        .positive-result .result-icon {
+            color: #ff6b6b;
+        }
+        
+        .negative-result .result-icon {
+            color: #51cf66;
+        }
+        
+        .result-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+        
+        .result-text {
+            font-size: 1.1rem;
+            padding: 0.8rem 1.2rem;
+            padding: 2rem;
+            border-radius: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .positive-result {
+            color: #dc3545;
+        }
+        
+        .positive-result .result-text {
+            background-color: #dc3545;
+            color: white;
+            border-left: 8px solid #721c24;
+            box-shadow: 0 6px 12px rgba(220, 53, 69, 0.4);
+            animation: pulse-red 2s infinite;
+            transform: scale(1.02);
+        }
+        
+        .negative-result {
+            color: #28a745;
+        }
+        
+        .negative-result .result-text {
+            background-color: #28a745;
+            color: white;
+            border-left: 8px solid #155724;
+            box-shadow: 0 6px 12px rgba(40, 167, 69, 0.4);
+            animation: pulse-green 2s infinite;
+            transform: scale(1.02);
+        }
+        
+        @keyframes pulse-red {
+            0% {
+                box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(220, 53, 69, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+            }
+        }
+        
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(40, 167, 69, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+            }
+        }
+
+        /* Larger container for results */
+        .result-container {
+            max-width: 800px;
+            padding: 4rem;
+        }
+        
+        .risk-level {
+            font-size: 1.1rem;
+            margin: 1rem auto;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: pulseRisk 2s infinite;
+        }
+        
+        .high-risk {
+            background: linear-gradient(45deg, #ff6b6b, #ff4757);
+            color: white;
+        }
+        
+        .low-risk {
+            background: linear-gradient(45deg, #51cf66, #2ecc71);
+            color: white;
+        }
+
+        @keyframes pulseRisk {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            }
+        }
+        
+        .recommendation {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 5px solid #6c757d;
+        }
+        
+        .recommendation h3 {
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        .recommendation p {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+        
+        /* Probability Cards */
+        .probability-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .probability {
+            font-size: 1.2rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 16px;
+            color: var(--text-dark);
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .probability:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Factor Analysis Table */
+        .analysis-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .analysis-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .analysis-table td {
+            padding: 1.2rem 1.5rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .analysis-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .analysis-table tr:hover td {
+            background: #f8f9fa;
+        }
+
+        /* Diet Plan Section */
+        .diet-plan {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .diet-plan h3 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 1rem;
+        }
+
+        .diet-section {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .diet-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .diet-section h4 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+
+        .diet-section ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .diet-section li {
+            position: relative;
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .diet-section li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.8rem;
+        }
+
+        .analysis-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Status Colors */
+        .status-high {
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+
+        .status-normal {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--text-dark);
+            color: white;
+            box-shadow: 0 4px 15px rgba(43, 45, 66, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background-color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .disclaimer {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            color: #856404;
+            font-size: 0.9rem;
+        }
+        
+        .disclaimer strong {
+            color: #d63031;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/predict_page">Predict</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="result-container">
+            <div class="result-header">
+                {% if "Chronic Kidney Disease Detected" == prediction_text %}
+                    <div class="positive-result">
+                        <div class="result-icon">⚠️</div>
+                        <h1 class="result-title">Prediction Results</h1>
+                        <div class="result-text" style="background: linear-gradient(45deg, var(--danger-color), #ff4757);">
+                            <span>{{ prediction_text }}</span>
+                        </div>
+                        {% if risk_level %}
+                            <div class="risk-level high-risk">
+                                <span>Risk Level: {{ risk_level }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+            {% else %}
+                <div class="negative-result">
+                    <div class="result-icon">✅</div>
+                    <h1 class="result-title">Prediction Results</h1>
+                    <div class="result-text" style="background: linear-gradient(45deg, #28a745, #2ecc71);">
+                        <span>{{ prediction_text }}</span>
+                    </div>
+                    {% if risk_level %}
+                        <div class="risk-level low-risk">
+                            <span>Risk Level: {{ risk_level }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            
+
+            {% if uploaded_image %}
+                <div style="margin: 1rem 0; text-align:center;">
+                    <h3>Uploaded Image</h3>
+                    <img src="/{{ uploaded_image }}" alt="Uploaded Image" style="max-width:100%; height:auto; border-radius:8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                </div>
+            {% endif %}
+            
+            {% if factor_analysis %}
+                <div class="analysis-section">
+                    <h3 class="section-title">Factor Analysis</h3>
+                    <table class="analysis-table">
+                        <tr>
+                            <th>Factor</th>
+                            <th>Current Value</th>
+                            <th>Normal Range</th>
+                            <th>Status</th>
+                        </tr>
+                        {% for factor in factor_analysis %}
+                        <tr>
+                            <td>{{ factor.factor }}</td>
+                            <td>{{ factor.value }}</td>
+                            <td>{{ factor.normal_range }}</td>
+                            <td class="{% if factor.status == 'High' %}status-high{% else %}status-normal{% endif %}">
+                                {{ factor.status }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            {% endif %}
+
+            {% if diet_plan %}
+                <div class="diet-plan">
+                    <h3>Personalized Diet & Lifestyle Plan</h3>
+                    
+                    {% if diet_plan.restricted_items %}
+                    <div class="diet-section">
+                        <h4>Foods to Avoid:</h4>
+                        <ul>
+                            {% for item in diet_plan.restricted_items %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    {% if diet_plan.recommended_items %}
+                    <div class="diet-section">
+                        <h4>Recommended Foods:</h4>
+                        <ul>
+                            {% for item in diet_plan.recommended_items %}
+                            <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    {% if diet_plan.lifestyle_changes %}
+                    <div class="diet-section">
+                        <h4>Lifestyle Recommendations:</h4>
+                        <ul>
+                            {% for change in diet_plan.lifestyle_changes %}
+                            <li>{{ change }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    {% if diet_plan.general_guidelines %}
+                    <div class="diet-section">
+                        <h4>General Guidelines:</h4>
+                        <ul>
+                            {% for guideline in diet_plan.general_guidelines %}
+                            <li>{{ guideline }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            <div class="action-buttons">
+                <a href="/predict_page" class="btn btn-primary">New Prediction</a>
+                <a href="/" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

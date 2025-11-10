@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CKD Prediction - Input Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+        }
+        
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .navbar a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .section-title {
+            grid-column: 1 / -1;
+            color: #667eea;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem 0;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+        
+        .submit-btn {
+            grid-column: 1 / -1;
+            padding: 1rem 2rem;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 2rem;
+        }
+        
+        .submit-btn:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .note {
+            background-color: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .note p {
+            color: #1976d2;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/predict_page">Predict</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="form-container">
+            <h1 class="form-title">CKD Prediction - Enter Patient Data</h1>
+            
+            <form action="/predict" method="POST" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <h3 class="section-title">Basic Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="age">Age (years):</label>
+                        <input type="number" id="age" name="age" min="1" max="120" value="30" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="blood_pressure">Blood Pressure (mmHg):</label>
+                        <input type="number" id="blood_pressure" name="blood_pressure" min="50" max="250" value="80" required>
+                    </div>
+                    
+                    <h3 class="section-title">Urine Tests</h3>
+                    
+                    <div class="form-group">
+                        <label for="specific_gravity">Specific Gravity:</label>
+                        <input type="number" id="specific_gravity" name="specific_gravity" min="1.000" max="1.050" step="0.001" value="1.025" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="albumin">Albumin:</label>
+                        <select id="albumin" name="albumin" required>
+                            <option value="0" selected>0 - Normal</option>
+                            <option value="1">1 - Trace</option>
+                            <option value="2">2 - Small</option>
+                            <option value="3">3 - Moderate</option>
+                            <option value="4">4 - Large</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sugar">Sugar:</label>
+                        <select id="sugar" name="sugar" required>
+                            <option value="0" selected>0 - Normal</option>
+                            <option value="1">1 - Trace</option>
+                            <option value="2">2 - Small</option>
+                            <option value="3">3 - Moderate</option>
+                            <option value="4">4 - Large</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="red_blood_cells">Red Blood Cells:</label>
+                        <select id="red_blood_cells" name="red_blood_cells" required>
+                            <option value="normal">Normal</option>
+                            <option value="abnormal">Abnormal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pus_cell">Pus Cell:</label>
+                        <select id="pus_cell" name="pus_cell" required>
+                            <option value="normal">Normal</option>
+                            <option value="abnormal">Abnormal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pus_cell_clumps">Pus Cell Clumps:</label>
+                        <select id="pus_cell_clumps" name="pus_cell_clumps" required>
+                            <option value="notpresent">Not Present</option>
+                            <option value="present">Present</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bacteria">Bacteria:</label>
+                        <select id="bacteria" name="bacteria" required>
+                            <option value="notpresent">Not Present</option>
+                            <option value="present">Present</option>
+                        </select>
+                    </div>
+                    
+                    <h3 class="section-title">Blood Tests</h3>
+                    
+                    <div class="form-group">
+                        <label for="blood_glucose_random">Blood Glucose Random (mg/dL):</label>
+                        <input type="number" id="blood_glucose_random" name="blood_glucose_random" min="50" max="500" value="85" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="blood_urea">Blood Urea (mg/dL):</label>
+                        <input type="number" id="blood_urea" name="blood_urea" min="5" max="200" value="15" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serum_creatinine">Serum Creatinine (mg/dL):</label>
+                        <input type="number" id="serum_creatinine" name="serum_creatinine" min="0.1" max="20" step="0.1" value="0.7" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sodium">Sodium (mEq/L):</label>
+                        <input type="number" id="sodium" name="sodium" min="120" max="160" value="145" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="potassium">Potassium (mEq/L):</label>
+                        <input type="number" id="potassium" name="potassium" min="2" max="8" step="0.1" value="4.5" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hemoglobin">Hemoglobin (g/dL):</label>
+                        <input type="number" id="hemoglobin" name="hemoglobin" min="5" max="20" step="0.1" value="15.0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="packed_cell_volume">Packed Cell Volume (%):</label>
+                        <input type="number" id="packed_cell_volume" name="packed_cell_volume" min="20" max="60" value="48" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="white_blood_cell_count">White Blood Cell Count (cells/cmm):</label>
+                        <input type="number" id="white_blood_cell_count" name="white_blood_cell_count" min="2000" max="20000" value="8000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="red_blood_cell_count">Red Blood Cell Count (million/cmm):</label>
+                        <input type="number" id="red_blood_cell_count" name="red_blood_cell_count" min="2" max="8" step="0.1" value="5.5" required>
+                    </div>
+                    
+                    <h3 class="section-title">Medical History</h3>
+                    
+                    <div class="form-group">
+                        <label for="hypertension">Hypertension:</label>
+                        <select id="hypertension" name="hypertension" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="diabetes_mellitus">Diabetes Mellitus:</label>
+                        <select id="diabetes_mellitus" name="diabetes_mellitus" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="coronary_artery_disease">Coronary Artery Disease:</label>
+                        <select id="coronary_artery_disease" name="coronary_artery_disease" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appetite">Appetite:</label>
+                        <select id="appetite" name="appetite" required>
+                            <option value="good">Good</option>
+                            <option value="poor">Poor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pedal_edema">Pedal Edema:</label>
+                        <select id="pedal_edema" name="pedal_edema" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="anemia">Anemia:</label>
+                        <select id="anemia" name="anemia" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <h3 class="section-title">Image</h3>
+                    <div class="form-group">
+                        <label for="image_file">Upload Kidney Image (PNG/JPG):</label>
+                        <input type="file" id="image_file" name="image_file" accept="image/*">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Predict CKD Risk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

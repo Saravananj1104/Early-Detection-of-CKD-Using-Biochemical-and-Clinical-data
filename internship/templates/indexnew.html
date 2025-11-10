@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - CKD Prediction System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .navbar a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .content {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .page-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section p {
+            color: #555;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        
+        .scenarios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .scenario {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .scenario h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .scenario p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-item {
+            background-color: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .feature-item h3 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-item p {
+            color: #424242;
+            font-size: 0.9rem;
+        }
+        
+        .tech-stack {
+            background-color: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .tech-stack h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .tech-item {
+            background-color: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .disclaimer-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .disclaimer-box h3 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+        
+        .disclaimer-box p {
+            color: #856404;
+            font-size: 0.9rem;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 2rem;
+            background-color: #667eea;
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .cta-section h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/predict_page">Predict</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="content">
+            <h1 class="page-title">About CKD Prediction System</h1>
+            
+            <div class="section">
+                <h2>Project Overview</h2>
+                <p>
+                    The Chronic Kidney Disease (CKD) Prediction System is an innovative machine learning application 
+                    designed to assist in the early detection of chronic kidney disease. This progressive approach to 
+                    health management leverages advanced algorithms to analyze medical test results and predict the 
+                    likelihood of CKD, enabling timely intervention and better patient outcomes.
+                </p>
+                <p>
+                    Chronic Kidney Disease is a major medical problem that can be effectively managed if detected in 
+                    its early stages. Our system analyzes various medical test attributes to identify patterns that 
+                    may indicate the presence of kidney disease, helping healthcare providers make informed decisions 
+                    about patient care.
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>Key Scenarios</h2>
+                <div class="scenarios">
+                    <div class="scenario">
+                        <h3>Early Detection</h3>
+                        <p>
+                            Analyze routine health check-up results to detect abnormal creatinine and albumin levels, 
+                            enabling early CKD detection and timely treatment intervention.
+                        </p>
+                    </div>
+                    <div class="scenario">
+                        <h3>Disease Severity Prediction</h3>
+                        <p>
+                            Use AI to analyze historical patient data and predict disease severity and survival outcomes 
+                            based on biomarkers like GFR, hemoglobin, and serum creatinine.
+                        </p>
+                    </div>
+                    <div class="scenario">
+                        <h3>Progression Monitoring</h3>
+                        <p>
+                            Track changes in key biomarkers over time to monitor disease progression and alert 
+                            physicians when treatment plan adjustments are needed.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>System Features</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>🤖 AI-Powered Analysis</h3>
+                        <p>Advanced machine learning algorithms trained on medical data for accurate predictions</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>📊 Comprehensive Testing</h3>
+                        <p>Analyzes 24+ medical parameters including blood tests, urine tests, and medical history</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>⚡ Real-time Results</h3>
+                        <p>Instant prediction results with risk assessment and medical recommendations</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>🎯 High Accuracy</h3>
+                        <p>Multiple algorithms tested and validated for optimal prediction accuracy</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>👩‍⚕️ Healthcare Support</h3>
+                        <p>Designed to assist healthcare professionals in clinical decision-making</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>📱 User-Friendly Interface</h3>
+                        <p>Intuitive web interface for easy data input and result interpretation</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Technology Stack</h2>
+                <div class="tech-stack">
+                    <h3>Technologies Used:</h3>
+                    <div class="tech-list">
+                        <span class="tech-item">Python</span>
+                        <span class="tech-item">Flask</span>
+                        <span class="tech-item">Scikit-learn</span>
+                        <span class="tech-item">TensorFlow/Keras</span>
+                        <span class="tech-item">Pandas</span>
+                        <span class="tech-item">NumPy</span>
+                        <span class="tech-item">Matplotlib</span>
+                        <span class="tech-item">Seaborn</span>
+                        <span class="tech-item">HTML5</span>
+                        <span class="tech-item">CSS3</span>
+                        <span class="tech-item">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Machine Learning Pipeline</h2>
+                <p>Our system follows a comprehensive machine learning pipeline:</p>
+                <ul style="color: #555; margin-left: 2rem;">
+                    <li><strong>Data Collection:</strong> Kaggle CKD dataset with 400+ patient records</li>
+                    <li><strong>Data Preprocessing:</strong> Handling missing values, encoding categorical variables</li>
+                    <li><strong>Exploratory Data Analysis:</strong> Statistical analysis and visualization</li>
+                    <li><strong>Model Training:</strong> Multiple algorithms (Random Forest, Decision Tree, Logistic Regression, ANN)</li>
+                    <li><strong>Model Evaluation:</strong> Cross-validation and performance metrics</li>
+                    <li><strong>Model Deployment:</strong> Flask web application with real-time predictions</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>Social Impact</h2>
+                <p>
+                    Early detection and prediction of CKD can lead to improved patient outcomes and quality of life. 
+                    By identifying individuals at risk for CKD, healthcare providers can intervene early and slow 
+                    the progression of the disease through lifestyle changes, medication management, and other treatments.
+                </p>
+                <p>
+                    This can help prevent the need for dialysis or kidney transplantation, which can be costly and 
+                    life-altering for patients. Additionally, early prediction can reduce the overall burden of CKD 
+                    on the healthcare system by reducing hospitalizations and emergency room visits.
+                </p>
+            </div>
+            
+            
+            
+            <div class="cta-section">
+                <h3>Ready to Try Our CKD Prediction System?</h3>
+                <p>Experience the power of AI in healthcare with our user-friendly prediction tool.</p>
+                <a href="/predict_page" class="cta-button">Start Prediction</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
